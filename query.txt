@@ -1,0 +1,51 @@
+Question B (a)
+
+UPDATE employee_job_table
+SET job_id = 4,
+  effective_date = '2020-01-01'
+WHERE employee_id = (
+  SELECT employee_id
+  FROM employee_profile_table
+  WHERE employee_no = 1002
+);
+
+Question B (b)
+
+SELECT 
+  e.employee_name,
+  e.employee_no,
+  ej.effective_date,
+  j.job_name AS job_title
+FROM employee_profile_table AS e
+INNER JOIN employee_job_table AS ej
+  ON e.employee_id = ej.employee_id
+INNER JOIN job_profile_table AS j
+  ON ej.job_id = j.job_id;
+
+
+Question B (c)
+
+SELECT 
+  e.employee_name,
+  e.employee_no,
+  j.job_name AS latest_job_title
+FROM employee_profile_table AS e
+INNER JOIN employee_job_table AS ej
+  ON e.employee_id = ej.employee_id
+INNER JOIN job_profile_table AS j
+  ON ej.job_id = j.job_id
+WHERE ej.effective_date = (
+  SELECT MAX(ej2.effective_date)
+  FROM employee_job_table AS ej2
+  WHERE ej2.employee_id = ej.employee_id
+);
+
+Question B (d)
+
+DELETE FROM employee_job_table
+WHERE employee_id = (
+  SELECT employee_id
+  FROM employee_profile_table
+  WHERE employee_no = 1000
+)
+AND effective_date = '2020-01-01';
